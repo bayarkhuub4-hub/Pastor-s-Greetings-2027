@@ -304,9 +304,18 @@
             40: { text: "Шинэ амьдралыг өлгийдөн авч, нойргүй шөнүүд, хариуцлагын дунд ч хайр, тэвчээрээр хүүхдээ өсгөж байгаа тантай Бурхан аав үргэлж хамт байгаа шүү. Гэртээ байгаа энэ цаг хугацаа тань хэдий чимээгүй ч Бурханы өмнө маш их үнэ цэнтэй үйлчлэл юм шүү. Ирэх онд танд болон гэр бүлд тань амар тайван, эрүүл энх, баяр баясал бялхах болтугай.", quote: "“Тэр хоньчин мэт сүргээ хариулж, хургануудыг гараараа цуглуулж, өвөртөө тэврэн, хөхүүл иргүүдийг зөөлнөөр хөтлөн явна.”", ref: "Исаиа 40:11" }
         };
 
+      const MEMBER_LINKS = {
+            // saraa: { name: "Сараа", t: 24 },
+            // dorj:  { name: "Дорж",  t: 36 },
+            // naraa: { name: "Нараа", t: 40 }
+        };
+
         const params = new URLSearchParams(window.location.search);
-        const userName = (params.get('n') || "Итгэлийн ах дүү минь").trim();
-        const rawTpl = parseInt(params.get('t') || "31", 10);
+        const memberKey = (params.get('u') || "").trim().toLowerCase();
+        const member = MEMBER_LINKS[memberKey];
+
+        const userName = (member ? member.name : (params.get('n') || "Итгэлийн ах дүү минь")).trim();
+        const rawTpl = parseInt(member ? member.t : (params.get('t') || "31"), 10);
         const tpl = GRATITUDE_TEMPLATES[rawTpl] ? GRATITUDE_TEMPLATES[rawTpl] : GRATITUDE_TEMPLATES[31];
 
         document.getElementById('greetingText').innerText = `Сайн байна уу, ${userName}!`;
