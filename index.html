@@ -305,7 +305,7 @@
         const tpl = GRATITUDE_TEMPLATES[rawTpl] ? GRATITUDE_TEMPLATES[rawTpl] : GRATITUDE_TEMPLATES[31];
 
         document.getElementById('greetingText').innerText = `Сайн байна уу, ${userName}!`;
-        document.getElementById('senderTag').innerText = `Нэр: ${userName} (линкнээс авлаа)`;
+        document.getElementById('senderTag').innerText = `Нэр: ${userName}`;
         document.getElementById('personalGratitude').innerText = tpl.text;
         document.getElementById('verseQuote').innerText = tpl.quote;
         document.getElementById('verseRef').innerText = tpl.ref;
