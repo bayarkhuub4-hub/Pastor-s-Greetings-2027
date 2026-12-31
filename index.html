@@ -7,19 +7,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --dawn-bg: radial-gradient(circle at 50% 15%, #3a2924 0%, #1b1518 58%, #0e0c10 100%);
-            --paper: #f7f2e8;
-            --paper-edge: #e5dccb;
-            --ink: #241d1a;
-            --ink-muted: #695c55;
-            --gold: #c69c53;
-            --gold-soft: rgba(198, 156, 83, 0.35);
+            --night-bg: radial-gradient(circle at 50% 18%, #1d293d 0%, #0d1320 58%, #060911 100%);
+            --champagne: linear-gradient(135deg, #fff3d6 0%, #e5c382 48%, #f3ece0 100%);
+            --silver-mist: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 52%, #e2e8f0 100%);
+            --card-surface: linear-gradient(180deg, #faf7f2 0%, #f1ece3 100%);
+            --ink: #111827;
+            --ink-muted: #525d73;
+            --gold-line: rgba(229, 195, 130, 0.42);
+            --gold-accent: #b88c3a;
         }
 
         body, html {
             margin: 0; padding: 0; width: 100%; height: 100%;
-            overflow: hidden; background: #0e0c10;
-            font-family: 'Montserrat', sans-serif; color: var(--paper);
+            overflow: hidden; background: #060911;
+            font-family: 'Montserrat', sans-serif; color: #f8fafc;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -31,61 +32,58 @@
         /* 1. ЭХЛЭХ НҮҮР */
         #initialOverlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--dawn-bg);
+            background: var(--night-bg);
             display: flex; flex-direction: column; justify-content: center; align-items: center;
             z-index: 100; text-align: center; padding: 22px; box-sizing: border-box;
         }
 
         .divine-aura {
             position: absolute; width: 140vw; height: 140vw;
-            background: radial-gradient(circle, rgba(235, 186, 118, 0.14) 0%, rgba(0,0,0,0) 68%);
+            background: radial-gradient(circle, rgba(226, 232, 240, 0.08) 0%, rgba(229, 195, 130, 0.05) 38%, rgba(0,0,0,0) 70%);
             animation: pulseAura 8s ease-in-out infinite alternate;
             pointer-events: none;
         }
         @keyframes pulseAura {
-            from { opacity: 0.45; transform: scale(0.9); }
-            to { opacity: 0.9; transform: scale(1.08); }
+            from { opacity: 0.45; transform: scale(0.92); }
+            to { opacity: 0.9; transform: scale(1.06); }
         }
 
         .premium-frame {
-            position: relative; padding: 46px 30px;
-            border: 1px solid var(--gold-soft);
-            border-radius: 18px;
-            background: rgba(255, 248, 236, 0.06);
-            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 248, 236, 0.06);
-            width: 100%; max-width: 350px; z-index: 101; box-sizing: border-box;
+            position: relative; padding: 48px 30px;
+            border: 1px solid var(--gold-line);
+            border-radius: 20px;
+            background: rgba(15, 23, 42, 0.52);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+            width: 100%; max-width: 356px; z-index: 101; box-sizing: border-box;
         }
 
-        .seal-dot {
-            width: 42px; height: 42px; margin: 0 auto 18px auto;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, #e7c788, #9d7332);
-            display: flex; align-items: center; justify-content: center;
-            color: #1f1713; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.15rem;
-            box-shadow: 0 8px 24px rgba(198, 156, 83, 0.35);
+        .hairline-rule {
+            width: 54px; height: 1px; margin: 0 auto 18px auto;
+            background: var(--champagne); opacity: 0.85;
         }
 
         .title {
-            font-family: 'Cormorant Garamond', serif; font-size: 2.05rem; letter-spacing: 3px; margin: 0;
-            color: #f9efe0; font-weight: 700; line-height: 1.15;
+            font-family: 'Cormorant Garamond', serif; font-size: 2.15rem; letter-spacing: 2.5px; margin: 0;
+            background: var(--champagne); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-weight: 700; line-height: 1.15;
         }
 
         .subtitle {
-            font-size: 0.72rem; letter-spacing: 2.6px; margin: 16px 0 34px 0;
-            color: #e6d5bc; opacity: 0.85; text-transform: uppercase; font-weight: 400;
+            font-size: 0.7rem; letter-spacing: 3px; margin: 16px 0 36px 0;
+            color: #cbd5e1; text-transform: uppercase; font-weight: 400;
         }
 
         .premium-btn {
             padding: 14px 24px;
-            background: linear-gradient(135deg, #d7b16a 0%, #b3863e 100%);
-            color: #1b130e; border: none; border-radius: 999px; cursor: pointer;
+            background: var(--champagne);
+            color: #0b1120; border: none; border-radius: 999px; cursor: pointer;
             font-family: 'Montserrat', sans-serif; font-weight: 600; letter-spacing: 1.6px;
             font-size: 0.76rem; transition: transform 0.25s ease, box-shadow 0.25s ease;
-            position: relative; z-index: 102; width: 100%; max-width: 270px; outline: none;
-            box-shadow: 0 10px 26px rgba(179, 134, 62, 0.35);
+            position: relative; z-index: 102; width: 100%; max-width: 272px; outline: none;
+            box-shadow: 0 10px 28px rgba(229, 195, 130, 0.24);
         }
-        .premium-btn:hover, .premium-btn:active { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(215, 177, 106, 0.45); }
+        .premium-btn:hover, .premium-btn:active { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(248, 250, 252, 0.25); }
 
         /* ВИДЕО */
         video {
@@ -96,8 +94,8 @@
         @media (min-width: 768px) {
             video {
                 width: auto; max-width: 500px; height: 90vh; object-fit: contain;
-                border-radius: 16px; border: 1px solid var(--gold-soft);
-                box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+                border-radius: 16px; border: 1px solid rgba(226, 232, 240, 0.22);
+                box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
             }
         }
 
@@ -109,76 +107,83 @@
         }
 
         .participation-text {
-            color: #f9efe0; font-family: 'Cormorant Garamond', serif; font-style: italic;
-            font-size: 1.45rem; letter-spacing: 0.5px; margin-bottom: 18px;
+            font-family: 'Cormorant Garamond', serif; font-style: italic;
+            font-size: 1.5rem; letter-spacing: 0.6px; margin-bottom: 18px;
+            background: var(--silver-mist); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
 
-        /* ЗАХИАНЫ ЦААСАН КАРТ */
+        /* ЗАХИАНЫ КАРТ */
         #reportOverlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             display: none; flex-direction: column; justify-content: center; align-items: center;
-            background: rgba(16, 12, 14, 0.78); z-index: 150;
-            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            background: rgba(5, 9, 17, 0.82); z-index: 150;
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
             padding: 16px; box-sizing: border-box;
         }
 
         #reportCard {
-            background: linear-gradient(180deg, #fbf7ef 0%, var(--paper) 100%);
+            background: var(--card-surface);
             color: var(--ink);
-            padding: 32px 24px; border-radius: 16px;
-            width: 100%; max-width: 430px; max-height: 89vh; overflow-y: auto;
-            text-align: left; border: 1px solid var(--paper-edge);
-            box-shadow: 0 32px 90px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(198, 156, 83, 0.25);
+            padding: 32px 24px; border-radius: 18px;
+            width: 100%; max-width: 432px; max-height: 89vh; overflow-y: auto;
+            text-align: left; border: 1px solid rgba(229, 195, 130, 0.55);
+            box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
             z-index: 151; box-sizing: border-box; line-height: 1.72;
         }
 
         .card-kicker {
-            font-size: 0.68rem; text-transform: uppercase; letter-spacing: 2.2px;
-            color: var(--gold); font-weight: 600; margin-bottom: 6px;
+            font-size: 0.66rem; text-transform: uppercase; letter-spacing: 2.3px;
+            color: var(--gold-accent); font-weight: 600; margin-bottom: 6px;
         }
         .greeting {
-            font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 700;
-            margin-bottom: 14px; color: var(--ink); line-height: 1.2;
+            font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700;
+            margin-bottom: 14px; color: var(--ink); line-height: 1.18;
         }
-        .letter-p { font-size: 0.86rem; font-weight: 400; color: #3a302b; margin: 0 0 13px 0; }
-        .signature { font-size: 0.86rem; font-weight: 500; color: var(--ink); margin-top: 14px; }
+        .letter-p { font-size: 0.86rem; font-weight: 400; color: #1f2937; margin: 0 0 13px 0; }
+        .signature { font-size: 0.86rem; font-weight: 600; color: var(--ink); margin-top: 14px; }
 
         .verse {
             font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.08rem;
-            color: #4a3d35; margin-top: 18px;
-            background: rgba(198, 156, 83, 0.1); border-left: 3px solid var(--gold);
-            padding: 12px 14px; border-radius: 0 8px 8px 0;
+            color: #1e293b; margin-top: 18px;
+            background: rgba(15, 23, 42, 0.04); border-left: 3px solid var(--gold-accent);
+            padding: 12px 14px; border-radius: 0 10px 10px 0;
         }
         .verse-ref {
             display: block; font-family: 'Montserrat', sans-serif; font-style: normal;
             font-size: 0.72rem; font-weight: 600; letter-spacing: 0.8px;
-            margin-top: 6px; color: #8c672b;
+            margin-top: 6px; color: var(--gold-accent);
         }
 
         /* ЗАЛБИРЛЫН ХҮСЭЛТИЙН ХЭСЭГ */
         .prayer-box {
-            margin-top: 22px; padding-top: 18px; border-top: 1px dashed rgba(105, 92, 85, 0.35);
+            margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(15, 23, 42, 0.14);
         }
         .prayer-title { font-size: 0.88rem; font-weight: 600; margin: 0 0 6px 0; color: var(--ink); }
         .prayer-sub { font-size: 0.78rem; color: var(--ink-muted); margin: 0 0 12px 0; }
+        .sender-tag {
+            display: inline-block; font-size: 0.72rem; color: var(--gold-accent);
+            font-weight: 600; margin-bottom: 8px;
+        }
 
         textarea.prayer-input {
             width: 100%; min-height: 84px; resize: vertical; box-sizing: border-box;
-            background: #ffffff; border: 1px solid #d7cbb8; border-radius: 10px;
+            background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
             color: var(--ink); padding: 11px 13px; font-family: 'Montserrat', sans-serif;
             font-size: 0.83rem; outline: none;
         }
-        textarea.prayer-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(198, 156, 83, 0.18); }
+        textarea.prayer-input:focus { border-color: var(--gold-accent); box-shadow: 0 0 0 3px rgba(184, 140, 58, 0.18); }
 
         .send-btn {
             margin-top: 10px; width: 100%; padding: 12px 16px;
-            background: #2b211d; color: #f9efe0;
+            background: #0f172a; color: #f8fafc;
             border: none; border-radius: 999px; cursor: pointer;
             font-size: 0.76rem; font-weight: 600; letter-spacing: 1.2px;
             transition: background 0.25s ease;
         }
-        .send-btn:hover { background: #46352e; }
-        .status-msg { font-size: 0.78rem; margin-top: 10px; color: #2d6a4f; font-weight: 500; display: none; }
+        .send-btn:hover { background: #1e293b; }
+        .status-msg { font-size: 0.78rem; margin-top: 10px; color: #166534; font-weight: 500; display: none; }
+        .fallback-link { display: none; margin-top: 6px; font-size: 0.74rem; color: var(--ink-muted); }
+        .fallback-link a { color: var(--gold-accent); font-weight: 600; }
 
         .close-wrap { text-align: center; margin-top: 18px; }
         .close-btn {
@@ -194,7 +199,7 @@
     <div id="initialOverlay">
         <div class="divine-aura"></div>
         <div class="premium-frame">
-            <div class="seal-dot">ҮШ</div>
+            <div class="hairline-rule"></div>
             <h1 class="title">Үүрийн Шүүдэр</h1>
             <p class="subtitle">2027 оны Шинэ жилийн захиа</p>
             <button class="premium-btn" onclick="startApp()">ЗАХИАГ НЭЭХ</button>
@@ -234,9 +239,14 @@
                     2027 онд таны төлөө нэг л зүйлийг онцгойлон залбираасай гэж хүсвэл юу вэ?
                     Ирэх оны турш таныг санах бүрдээ энэ хүсэлтийн тань төлөө Эзэний өмнө залбирах болно оо.
                 </p>
-                <textarea id="prayerText" class="prayer-input" placeholder="Энд залбирлын хүсэлтээ бичнэ үү..."></textarea>
+                <div id="senderTag" class="sender-tag"></div>
+                <textarea id="prayerText" class="prayer-input" placeholder="Зөвхөн залбирлын хүсэлтээ энд бичнэ үү..."></textarea>
                 <button id="sendPrayerBtn" class="send-btn" onclick="submitPrayer()">ЗАЛБИРЛЫН ХҮСЭЛТ ИЛГЭЭХ</button>
                 <div id="prayerStatus" class="status-msg">Таны хүсэлт манай гэр бүлийн 2027 оны залбирлын дэвтэрт бүртгэгдлээ. Шинэ оны мэнд!</div>
+                <div id="fallbackLink" class="fallback-link">
+                    Хэрэв автоматаар бүртгэгдээгүй бол
+                    <a id="formFallbackAnchor" href="https://docs.google.com/forms/d/e/1FAIpQLScpFcTtgPzgcZOSGw8-Q4WJekhAlxmqRTR2LPHhadxRfq392g/viewform" target="_blank" rel="noopener">энд дарж</a> илгээнэ үү.
+                </div>
             </div>
 
             <div class="close-wrap">
@@ -246,9 +256,10 @@
     </div>
 
     <script>
-        const GOOGLE_FORM_ACTION_URL = "";
-        const ENTRY_NAME = "";
-        const ENTRY_PRAYER = "";
+        // Google Form-ийн далд илгээлт (хуудас шилжүүлэхгүй)
+        const GOOGLE_FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLScpFcTtgPzgcZOSGw8-Q4WJekhAlxmqRTR2LPHhadxRfq392g/formResponse";
+        const ENTRY_NAME = "";   // Жишээ: "entry.111222333" (линкний ?n= нэр автоматаар энд орно)
+        const ENTRY_PRAYER = ""; // Жишээ: "entry.444555666" (залбирлын текст энд орно)
 
         const GRATITUDE_TEMPLATES = {
             1: { text: "Энэ онд Эзэнд болон чуулганы гэр бүлдээ үнэнчээр үйлчилж, хариуцсан зүйлдээ сэтгэл гарган зүтгэж байгаад тань чин сэтгэлээсээ баярлалаа. Таны үнэнч байдал, гаргаж буй хичээл зүтгэл бидний хувьд үнэ цэнтэй юм.", quote: "“...Эзэн доторх та нарын хөдөлмөр хоосон биш гэдгийг мэд.”", ref: "1 Коринт 15:58" },
@@ -294,6 +305,7 @@
         const tpl = GRATITUDE_TEMPLATES[rawTpl] ? GRATITUDE_TEMPLATES[rawTpl] : GRATITUDE_TEMPLATES[31];
 
         document.getElementById('greetingText').innerText = `Сайн байна уу, ${userName}!`;
+        document.getElementById('senderTag').innerText = `Илгээгч: ${userName} (линкнээс автоматаар авлаа)`;
         document.getElementById('personalGratitude').innerText = tpl.text;
         document.getElementById('verseQuote').innerText = tpl.quote;
         document.getElementById('verseRef').innerText = tpl.ref;
@@ -321,7 +333,7 @@
 
         vid.onended = () => {
             afterVid.style.display = 'flex';
-            afterVid.style.background = 'rgba(20, 14, 15, 0.84)';
+            afterVid.style.background = 'rgba(6, 9, 17, 0.84)';
         };
 
         function showReport() { document.getElementById('reportOverlay').style.display = 'flex'; }
@@ -339,12 +351,18 @@
         async function submitPrayer() {
             const prayerEl = document.getElementById('prayerText');
             const statusEl = document.getElementById('prayerStatus');
+            const fallbackEl = document.getElementById('fallbackLink');
             const btn = document.getElementById('sendPrayerBtn');
             const prayer = prayerEl.value.trim();
 
             if (!prayer) { prayerEl.focus(); return; }
             btn.disabled = true;
 
+            const existing = JSON.parse(localStorage.getItem("prayers_2027") || "[]");
+            existing.push({ name: userName, tpl: rawTpl, prayer, at: new Date().toISOString() });
+            localStorage.setItem("prayers_2027", JSON.stringify(existing));
+
+            let sentToForm = false;
             if (GOOGLE_FORM_ACTION_URL && ENTRY_PRAYER) {
                 const body = new URLSearchParams();
                 if (ENTRY_NAME) body.append(ENTRY_NAME, userName);
@@ -356,14 +374,12 @@
                         headers: { "Content-Type": "application/x-www-form-urlencoded" },
                         body: body.toString()
                     });
+                    sentToForm = true;
                 } catch (_) {}
-            } else {
-                const existing = JSON.parse(localStorage.getItem("prayers_2027") || "[]");
-                existing.push({ name: userName, tpl: rawTpl, prayer, at: new Date().toISOString() });
-                localStorage.setItem("prayers_2027", JSON.stringify(existing));
             }
 
             statusEl.style.display = 'block';
+            if (!sentToForm) fallbackEl.style.display = 'block';
             prayerEl.value = '';
             btn.innerText = 'ИЛГЭЭГДЛЭЭ ✓';
         }
@@ -379,13 +395,13 @@
             reset(initial = false) {
                 this.x = Math.random() * canvas.width;
                 this.y = initial ? Math.random() * canvas.height : -10;
-                this.size = Math.random() * 1.2 + 0.4;
+                this.size = Math.random() * 1.15 + 0.35;
                 this.speed = Math.random() * 0.55 + 0.25;
                 this.opacity = Math.random() * 0.42 + 0.16;
             }
             update() { this.y += this.speed; if (this.y > canvas.height) this.reset(false); }
             draw() {
-                ctx.fillStyle = `rgba(247, 224, 184, ${this.opacity})`;
+                ctx.fillStyle = `rgba(241, 235, 220, ${this.opacity})`;
                 ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
             }
         }
