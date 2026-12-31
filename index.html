@@ -244,8 +244,8 @@
                 <button id="sendPrayerBtn" class="send-btn" onclick="submitPrayer()">ЗАЛБИРЛЫН ХҮСЭЛТ ИЛГЭЭХ</button>
                 <div id="prayerStatus" class="status-msg">Таны хүсэлт манай гэр бүлийн 2027 оны залбирлын дэвтэрт бүртгэгдлээ. Шинэ оны мэнд!</div>
                 <div id="fallbackLink" class="fallback-link">
-                    Google Form-ийн entry дугаар тохируулаагүй тул зөвхөн энэ төхөөрөмжид хадгалагдлаа.
-                    <a id="formFallbackAnchor" href="https://docs.google.com/forms/d/e/1FAIpQLScpFcTtgPzgcZOSGw8-Q4WJekhAlxmqRTR2LPHhadxRfq392g/viewform" target="_blank" rel="noopener">Форм нээх</a>
+                    Хэрэв шууд бүртгэгдээгүй бол
+                    <a id="formFallbackAnchor" href="https://docs.google.com/forms/d/e/1FAIpQLScpFcTtgPzgcZOSGw8-Q4WJekhAlxmqRTR2LPHhadxRfq392g/viewform" target="_blank" rel="noopener">энд дарж</a> илгээнэ үү.
                 </div>
             </div>
 
@@ -258,8 +258,8 @@
     <script>
         // Google Form-ийн далд илгээлт (хуудас шилжүүлэхгүй)
         const GOOGLE_FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLScpFcTtgPzgcZOSGw8-Q4WJekhAlxmqRTR2LPHhadxRfq392g/formResponse";
-        const ENTRY_NAME = "";   // Хэрэв Form дээр Нэр асуулт байвал: "entry.XXXXXXX" (үгүй бол хоосон "")
-        const ENTRY_PRAYER = ""; // Заавал бөглөнө: "entry.XXXXXXX"
+        const ENTRY_NAME = "entry.1751007468";
+        const ENTRY_PRAYER = "entry.64478129";
 
         const GRATITUDE_TEMPLATES = {
             1: { text: "Энэ онд Эзэнд болон чуулганы гэр бүлдээ үнэнчээр үйлчилж, хариуцсан зүйлдээ сэтгэл гарган зүтгэж байгаад тань чин сэтгэлээсээ баярлалаа. Таны үнэнч байдал, гаргаж буй хичээл зүтгэл бидний хувьд үнэ цэнтэй юм.", quote: "“...Эзэн доторх та нарын хөдөлмөр хоосон биш гэдгийг мэд.”", ref: "1 Коринт 15:58" },
